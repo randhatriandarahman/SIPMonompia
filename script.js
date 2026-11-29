@@ -53,6 +53,7 @@ function initWelcome(){
   $("#masuk").onclick=()=>{$("#enter").classList.add("go");setTimeout(()=>location.href="beranda.html",2000)};
 }
 function initBeranda(){
+  $("#hlogo").innerHTML=logo("logo hero-logo");
   const base=CONFIG.BASE_URL||location.href.replace(/[^/]*$/,"");
   [["tempat","#qr-tempat"],["rumah","#qr-rumah"]].forEach(([m,sel])=>{
     const url=base+"survei.html?mode="+m,el=$(sel);
