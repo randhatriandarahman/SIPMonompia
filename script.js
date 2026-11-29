@@ -116,11 +116,23 @@ async function tampil(tab){
     <div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.slice().reverse().map(r=>`<tr>${head.map((_,i)=>`<td>${esc(r[i])}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${head.length}">Belum ada data.</td></tr>`}</table></div>`;
     $("#dl").onclick=()=>unduh("survei-rs-monompia.csv",toCSV(head,rows));
   }else{
-    const {rows,src}=await muat("laporan",CONFIG.LAPORAN);$("#src").textContent="Sumber data: "+src;
+    const {rows:raw,src}=await muat("laporan",CONFIG.LAPORAN);
+    const fromSheet=src==="Google Sheets";
+    const hid=JSON.parse(localStorage.getItem("laporan_hidden")||"[]"),key=r=>r.join("|");
+    const rows=fromSheet?raw.filter(r=>!hid.includes(key(r))):raw;
+    $("#src").textContent="Sumber data: "+src+(fromSheet?". Tombol hapus hanya menyembunyikan laporan di perangkat ini; untuk menghapus permanen, hapus barisnya di Google Sheets.":"");
     const head=["Waktu","Nama","Kontak","Unit","Tanggal kejadian","Isi laporan"];
-    v.innerHTML=`<div class="stats"><div class="card stat"><b>${rows.length}</b>Total laporan</div></div><button class="btn" id="dl">Unduh CSV</button>
-    <div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.slice().reverse().map(r=>`<tr>${head.map((_,i)=>`<td>${esc(r[i])}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="6">Belum ada laporan.</td></tr>`}</table></div>`;
+    const hapus=list=>{
+      if(fromSheet)localStorage.setItem("laporan_hidden",JSON.stringify([...hid,...list.map(key)]));
+      else localStorage.setItem("laporan",JSON.stringify(rows.filter(r=>!list.includes(r))));
+      tampil("laporan");
+    };
+    v.innerHTML=`<div class="stats"><div class="card stat"><b>${rows.length}</b>Total laporan</div></div>
+    <div class="actions"><button class="btn" id="dl">Unduh CSV</button>${rows.length?'<button class="btn danger" id="all">Hapus semua</button>':""}</div>
+    <div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}<th>Aksi</th></tr>${rows.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<tr>${head.map((_,j)=>`<td>${esc(r[j])}</td>`).join("")}<td><button class="del" data-i="${i}">Hapus</button></td></tr>`).join("")||`<tr><td colspan="7">Belum ada laporan.</td></tr>`}</table></div>`;
     $("#dl").onclick=()=>unduh("laporan-rs-monompia.csv",toCSV(head,rows));
+    $$(".del",v).forEach(b=>b.onclick=()=>{if(confirm("Hapus laporan ini?"))hapus([rows[+b.dataset.i]])});
+    if($("#all"))$("#all").onclick=()=>{if(confirm("Hapus SEMUA "+rows.length+" laporan? Tindakan ini tidak bisa dibatalkan."))hapus(rows.slice())};
   }
 }
 function initAdmin(){
