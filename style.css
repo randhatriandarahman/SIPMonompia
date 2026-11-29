@@ -96,3 +96,4 @@ footer p{margin:.3rem 0}
 .btn.danger{background:linear-gradient(135deg,#f08a84,#c9342b);color:#fff;box-shadow:0 6px 18px rgba(201,52,43,.3)}
 .del{border:1.5px solid #c9342b;background:#fff;color:#c9342b;border-radius:99px;padding:.3rem .8rem;font:700 .85rem Nunito;cursor:pointer}
 .del:hover{background:#c9342b;color:#fff}
+.badge{padding:.35rem .9rem;border-radius:99px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3b2f00}
