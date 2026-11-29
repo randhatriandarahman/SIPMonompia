@@ -92,3 +92,7 @@ footer p{margin:.3rem 0}
 .fade{animation:in .6s both}
 @media(max-width:560px){.logo{height:44px}.w-logo{width:140px;height:140px}.nav{flex-direction:column;gap:.3rem}.stars button{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ecg path{stroke-dashoffset:0}}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn.danger{background:linear-gradient(135deg,#f08a84,#c9342b);color:#fff;box-shadow:0 6px 18px rgba(201,52,43,.3)}
+.del{border:1.5px solid #c9342b;background:#fff;color:#c9342b;border-radius:99px;padding:.3rem .8rem;font:700 .85rem Nunito;cursor:pointer}
+.del:hover{background:#c9342b;color:#fff}
