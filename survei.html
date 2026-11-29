@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survei / Kuisioner — RSUD Monompia Kotamobagu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="survey">
+  <!-- Latar Belakang Animasi Dunia Kesehatan & Efek Paralaks -->
+  <div class="health-bg" aria-hidden="true">
+    <div class="parallax-layer layer-grid" data-speed="0.12"></div>
+    <div class="parallax-layer layer-orbs" data-speed="0.28">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+    <div class="parallax-layer layer-medical" data-speed="0.45" id="medicalParticles"></div>
+    <svg class="ecg-ribbon" viewBox="0 0 1200 140" preserveAspectRatio="none">
+      <path class="ecg-line" d="M0,75 L220,75 L255,75 L275,25 L302,122 L328,12 L352,98 L372,75 L660,75 L695,75 L715,28 L742,120 L768,16 L792,96 L812,75 L1200,75" />
+    </svg>
+  </div>
+
+  <!-- Animasi Transisi Masuk Ala Dunia Kesehatan -->
+  <div class="medical-transition" id="medicalTransition" aria-hidden="true">
+    <div class="transition-cross">
+      <span></span>
+      <span></span>
+    </div>
+    <div class="transition-pulse-ring"></div>
+    <p class="transition-text">Membuka Lembar Kuisioner...</p>
+  </div>
+
+  <!-- Header & Navigasi -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-emblem logo-sm" id="logoMonompiaHeader"></div>
+        <div class="brand-text">
+          <strong>RSUD Monompia</strong>
+          <span>Kotamobagu</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="survei.html" class="nav-link active">Survei / Kuisioner</a>
+        <a href="pelaporan.html" class="nav-link nav-cta">Pelaporan Pelayanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-bar">
+          <a href="index.html">← Kembali ke Beranda &amp; QR Code</a>
+          <span class="mode-badge" id="surveyModeBadge">Jalur: Umum</span>
+        </div>
+        <h1 class="page-title">Kuisioner Kepuasan Pelayanan <span class="gold-accent">RSUD Monompia</span></h1>
+        <p class="page-subtitle">
+          Klik setiap pertanyaan untuk membukanya. Berikan penilaian bintang 1 (Sangat Kurang) hingga bintang 5 (Sangat Baik) untuk nomor 1–15, serta tuliskan saran dan masukan pada nomor 16.
+        </p>
+
+        <!-- Panel Progres & Kontrol Cepat -->
+        <div class="progress-toolbar glass-panel">
+          <div class="progress-info">
+            <div class="progress-labels">
+              <strong>Progres Terisi: <span id="answeredCount">0</span> / 16</strong>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn-mini" id="expandAllBtn">Buka Semua</button>
+            <button type="button" class="btn-mini" id="collapseAllBtn">Tutup Semua</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="survey-section">
+      <div class="container">
+        <form id="surveyForm" class="survey-form" novalidate>
+          <!-- Identitas Singkat Responden (Opsional / Ringkas) -->
+          <div class="respondent-box glass-panel">
+            <h2 class="box-title">Informasi Kunjungan</h2>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="respondentType">Status Responden</label>
+                <select id="respondentType" name="respondentType">
+                  <option value="Pasien">Pasien</option>
+                  <option value="Keluarga / Pendamping Pasien">Keluarga / Pendamping Pasien</option>
+                  <option value="Pengunjung">Pengunjung</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="serviceUnit">Unit / Bagian Pelayanan</label>
+                <select id="serviceUnit" name="serviceUnit">
+                  <option value="Rawat Jalan (Poliklinik)">Rawat Jalan (Poliklinik)</option>
+                  <option value="Rawat Inap">Rawat Inap</option>
+                  <option value="Instalasi Gawat Darurat (IGD)">Instalasi Gawat Darurat (IGD)</option>
+                  <option value="Pendaftaran &amp; Kasir / Administrasi">Pendaftaran &amp; Kasir / Administrasi</option>
+                  <option value="Farmasi / Laboratorium / Penunjang">Farmasi / Laboratorium / Penunjang</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar 16 Pertanyaan Accordion (Terbuka Ketika Diklik) -->
+          <div class="accordion-list" id="accordionQuestions"></div>
+
+          <div class="form-alert" id="surveyAlert" role="alert" hidden></div>
+
+          <div class="submit-bar glass-panel">
+            <div>
+              <strong>Kirim Jawaban Kuisioner</strong>
+              <p>Pastikan penilaian bintang 1–5 pada pertanyaan 1–15 telah dipilih sebelum mengirim.</p>
+            </div>
+            <button type="submit" class="btn-primary-gold">Kirim Survei</button>
+          </div>
+        </form>
+
+        <!-- Hasil Ringkasan Setelah Dikirim -->
+        <div class="result-card glass-panel" id="surveyResult" hidden>
+          <div class="result-badge">Terima Kasih atas Penilaian Anda</div>
+          <h2>Survei Berhasil Dicatat</h2>
+          <p id="resultSummaryText"></p>
+          <div class="result-actions">
+            <button type="button" class="btn-outline-blue" id="resetSurveyBtn">Isi Survei Baru</button>
+            <a href="pelaporan.html" class="btn-primary-gold">Buat Laporan Pelayanan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo-emblem logo-sm" id="logoMonompiaFooter"></div>
+        <div>
+          <h3>RSUD Monompia Kotamobagu</h3>
+          <p>Jl. Ahmad Yani, Kota Kotamobagu, Sulawesi Utara</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Halaman Layanan</h4>
+        <a href="index.html">Beranda &amp; QR Code</a>
+        <a href="survei.html">Survei / Kuisioner Pasien</a>
+        <a href="pelaporan.html">Pelaporan Pelayanan</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Informasi Mutu</h4>
+        <p>Layanan pengaduan &amp; evaluasi mutu publik untuk peningkatan berkelanjutan.</p>
+        <span class="footer-gold-note">Biru Mutu • Emas Integritas</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; <span id="currentYear"></span> RSUD Monompia Kotamobagu. Seluruh hak cipta dilindungi.</span>
+        <span>Akses Responsif • Mobile, Tablet &amp; Desktop</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
