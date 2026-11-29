@@ -32,8 +32,8 @@ function parallax(){let t=false;const run=()=>{$$("[data-speed]").forEach(e=>e.s
 
 /* ===== Header & footer ===== */
 function buildChrome(){
-  const L=[["beranda.html","Beranda","beranda"],["survei.html","Survei","survei"],["laporan.html","Pelaporan","laporan"],["admin.html","Admin","admin"]];
-  document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><a class="brand" href="beranda.html">${logo()}<span>RS Monompia</span></a><nav>${L.map(l=>`<a href="${l[0]}" class="${l[2]===page?"on":""}">${l[1]}</a>`).join("")}</nav></header>`);
+  const L=[["beranda.html","Beranda","beranda"],["survei.html","Survei","survei"],["laporan.html","Pelaporan","laporan"]];
+  document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><a class="brand" ${page==="admin"?"":`href="beranda.html"`}>${logo()}<span>RS Monompia</span></a>${page==="admin"?`<b class="badge">Panel Admin</b>`:`<nav>${L.map(l=>`<a href="${l[0]}" class="${l[2]===page?"on":""}">${l[1]}</a>`).join("")}</nav>`}</header>`);
   document.body.insertAdjacentHTML("beforeend",`<footer>${logo("logo")}<p><b>Rumah Sakit Monompia Kotamobagu</b></p><p>Kotamobagu, Sulawesi Utara</p><p>&copy; ${new Date().getFullYear()} RS Monompia. Melayani dengan sepenuh hati.</p></footer>`);
 }
 
