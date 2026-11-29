@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Pelaporan Pelayanan | RS Monompia Kotamobagu</title></head>
+<body data-page="laporan">
+<main class="wrap narrow">
+  <section class="hero small"><div data-speed="-0.1"><h1>Pelaporan Pelayanan</h1><p class="sub">Sampaikan keluhan, kendala, atau apresiasi. Laporan hanya dibaca oleh pihak berwenang rumah sakit.</p></div></section>
+  <form class="card form" id="form">
+    <label>Nama (boleh dikosongkan)<input name="nama" autocomplete="name"></label>
+    <label>No. HP atau email (agar bisa kami hubungi)<input name="kontak"></label>
+    <label>Unit atau layanan<select name="unit"><option>Pendaftaran</option><option>Rawat Jalan / Poliklinik</option><option>Rawat Inap</option><option>IGD</option><option>Farmasi</option><option>Laboratorium</option><option>Radiologi</option><option>Administrasi / Kasir</option><option>Kebersihan dan fasilitas</option><option>Lainnya</option></select></label>
+    <label>Tanggal kejadian<input type="date" name="tanggal"></label>
+    <label>Isi laporan<textarea name="isi" rows="5" required placeholder="Ceritakan apa yang terjadi, di mana, dan kapan"></textarea></label>
+    <button class="btn block" type="submit">Kirim laporan</button>
+  </form>
+  <div class="card thanks" id="thanks" hidden><h2>Laporan terkirim</h2><p>Terima kasih. Tim kami akan menindaklanjuti laporan Anda.</p><a class="btn" href="beranda.html">Kembali ke beranda</a></div>
+</main>
+<script src="script.js"></script></body></html>
